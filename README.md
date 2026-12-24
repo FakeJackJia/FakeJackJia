@@ -1,7 +1,5 @@
-### Hi there 👋
+![JACK Fake — I am inevitable. A black cat and a laptop on a rooftop at dusk.](./rooftop.svg)
 
-- 🔭 I’m Bonan(Jack) Jia.
-- 🌱 I’m currently learning LLM.
-- 👯 I've learned Python, Pytorch, LangChain, Deep Learning, and Machine Learning.
-- 😄 Pronouns: he/him
-- ⚡ Fun fact: I am inevitable.
+<img src="./icons/cat.svg" width="20" height="20" align="absmiddle" alt=""> &nbsp;**[GitPet](./gitpet)** &nbsp;·&nbsp; I left a few gaps in my contribution graph. A cat moved in.
+
+![My pixel cat squeezes through empty days on my GitHub contribution calendar.](./pet.svg)

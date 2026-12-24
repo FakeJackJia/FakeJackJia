@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" {{if .Calendar}}width="896" height="244" viewBox="0 0 896 244"{{else}}width="848" height="200" viewBox="0 0 848 200"{{end}} role="img" aria-labelledby="title desc">
+{{if .Calendar -}}
+<title id="title">GitPet · @{{.Calendar.Owner}} · {{.Calendar.Total}} contributions</title>
+<desc id="desc">A pixel cat {{if .Dive}}squeezes through empty days and {{end}}rolls across the public GitHub calendar. Activity: {{.Mode}}.</desc>
+{{else -}}
+<title id="title">GitPet · Lv.{{.Level}}</title>
+<desc id="desc">A black pixel cat on five green platforms. Activity: {{.Mode}}. {{.Progress}} of 20 commits towards the next level.</desc>
+{{end -}}
+<style>
+svg {
+  --muted:#59636e; --label:#1f2328;
+  --tile0:#e5eaf0; --tile1:#9be9a8; --tile2:#40c463; --tile3:#30a14e; --tile4:#216e39;
+}
+@media (prefers-color-scheme: dark) {
+  svg {
+    --muted:#aab4c5; --label:#e6edf3;
+    --tile0:#252d38; --tile1:#146138; --tile2:#159749; --tile3:#26ba57; --tile4:#43df69;
+  }
+}
+{{if ne .Mode "sleep"}}
+{{if .Calendar}}
+@keyframes travel {
+  {{range .Route}}{{.At}}% {transform:translateX({{.X}}px)}
+  {{end}}
+}
+@keyframes jump {
+  {{range .Route}}{{.At}}% {transform:translateY({{.Y}}px);animation-timing-function:{{.Curve}}}
+  {{end}}
+}
+{{else}}
+/* Slow horizontal motion at takeoff and landing to clear each ledge. */
+@keyframes travel {
+  0%,8%,93%,100% {transform:translateX(424px)}
+  10%,11% {transform:translateX(484px);animation-timing-function:ease-in-out}
+  15%,16% {transform:translateX(572px)}
+  17%,18% {transform:translateX(644px);animation-timing-function:ease-in-out}
+  22%,23% {transform:translateX(732px)}
+  25%,28% {transform:translateX(800px)}
+  30%,31% {transform:translateX(732px);animation-timing-function:ease-in-out}
+  35%,36% {transform:translateX(644px)}
+  37%,38% {transform:translateX(572px);animation-timing-function:ease-in-out}
+  42%,43% {transform:translateX(484px)}
+  46%,47% {transform:translateX(364px);animation-timing-function:ease-in-out}
+  51%,52% {transform:translateX(276px)}
+  53%,54% {transform:translateX(204px);animation-timing-function:ease-in-out}
+  58%,59% {transform:translateX(116px)}
+  61%,76% {transform:translateX(48px)}
+  78%,79% {transform:translateX(116px);animation-timing-function:ease-in-out}
+  83%,84% {transform:translateX(204px)}
+  85%,86% {transform:translateX(276px);animation-timing-function:ease-in-out}
+  90%,91% {transform:translateX(364px)}
+}
+@keyframes jump {
+  0%,11%,42%,47%,90%,100% {transform:translateY(90px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+  12.4%,40.6%,48.5%,88.5% {transform:translateY(69px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}
+  15%,18%,35%,38% {transform:translateY(138px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+  19.4%,33.6% {transform:translateY(117px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}
+  22%,31% {transform:translateY(186px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+  51%,54%,83%,86% {transform:translateY(122px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+  55.4%,81.6% {transform:translateY(101px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}
+  58%,79% {transform:translateY(170px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+}
+{{end}}
+@keyframes face {0%,25%,93%{transform:scaleX(1)} 8%,76%{transform:scaleX(-1)}}
+.travel {animation:travel 20s linear infinite}
+.jump {animation:jump 20s linear infinite}
+.face {animation:face 20s step-end infinite}
+@media (prefers-reduced-motion: no-preference) {
+.pose-jump g[style] {animation:none !important;opacity:0}
+{{.Jumps}}
+{{.Rolls}}
+}
+{{end}}
+@media (prefers-reduced-motion: reduce) { * {animation:none !important} }
+</style>
+{{with .Calendar}}
+<g transform="translate(42 18)">
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12" fill="var(--muted)">
+  <text x="-40" y="1" font-size="15" fill="var(--label)">{{.Total}} contributions in the last year</text>
+  <text x="846" y="1" text-anchor="end" font-size="14">@{{.Owner}}</text>
+  <text x="-36" y="116">Mon</text><text x="-36" y="148">Wed</text><text x="-36" y="180">Fri</text>
+  {{range .Months}}<text x="{{.X}}" y="219">{{.Name}}</text>
+  {{end}}
+</g>
+{{range .Days -}}
+  <rect x="{{.X}}" y="{{.Y}}" width="12" height="12" rx="2" fill="var(--tile{{.Shade}})" data-date="{{.Date}}" data-count="{{.Count}}"/>
+{{end}}
+{{else}}
+<g>
+{{- range .Tiles}}
+  <rect x="{{.X}}" y="{{.Y}}" width="12" height="12" rx="2" fill="var(--tile{{.Shade}})"/>
+{{- end}}
+{{end}}
+{{if .Dive}}{{template "tunnel" .}}{{end}}
+<g class="surface">
+<g class="travel" transform="translate({{if .Dive}}{{(index .Dive 0).X}}{{else}}424{{end}} 0)">
+  <g class="jump" transform="translate(0 90)">
+    <g class="lean">
+    <g class="face">
+      <g transform="scale(.5) translate(-120 -144)">
+      {{range .Poses}}
+        <style>
+          @keyframes show-{{.Name}} { {{.Keyframes}} }
+          .pose-{{.Name}} {animation:show-{{.Name}} 20s step-end infinite}
+        </style>
+        <g class="pose-{{.Name}}" opacity="{{.Initial}}">{{.SVG}}</g>
+      {{end}}
+      </g>
+    </g>
+    </g>
+    {{if eq .Mode "late"}}
+    <g class="pose-sign">
+      <style>@keyframes sign {0%,93%{opacity:1}8%{opacity:0}} .pose-sign{animation:sign 20s step-end infinite}</style>
+      <path fill="#a07657" d="M35-61h5v54h-5Z"/>
+      <rect x="-32" y="-86" width="139" height="29" rx="3" fill="#ffe29c"/>
+      <text x="37" y="-66" font-family="monospace" text-anchor="middle" font-size="16" fill="#632b28" font-weight="bold">GO TO SLEEP!</text>
+    </g>
+    {{end}}
+  </g>
+</g>
+</g>
+</g>
+</svg>

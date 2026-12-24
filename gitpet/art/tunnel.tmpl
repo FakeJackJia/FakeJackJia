@@ -1,0 +1,127 @@
+{{define "ribbon" -}}
+    <g class="stream" style="animation-delay:364ms"><circle class="tip" r="2.4"/></g>
+    <circle class="stream" r="2.4" style="animation-delay:338ms"/>
+    <circle class="stream" r="2" style="animation-delay:312ms"/>
+    <circle class="stream" r="2" style="animation-delay:286ms"/>
+    <circle class="stream" r="2.5" style="animation-delay:260ms"/>
+    <circle class="stream" r="3.5" style="animation-delay:234ms"/>
+    <circle class="stream" r="4.5" style="animation-delay:208ms"/>
+    <circle class="stream" r="5" style="animation-delay:182ms"/>
+    <circle class="stream" r="5" style="animation-delay:156ms"/>
+    <circle class="stream" r="5" style="animation-delay:130ms"/>
+    <circle class="stream" r="5" style="animation-delay:104ms"/>
+    <circle class="stream" r="5" style="animation-delay:78ms"/>
+    <circle class="stream" r="5" style="animation-delay:52ms"/>
+    <circle class="stream" r="5" style="animation-delay:26ms"/>
+{{end}}
+{{define "tunnel" -}}
+<style>
+@keyframes surface {0%,36%{opacity:1}5%{opacity:0}}
+@keyframes burrow {0%,36%{opacity:0}5%{opacity:1}}
+@keyframes lean {
+  0%,4%,36%,100% {transform:none}
+  5%,6% {transform:translateX(8px) scale(1,.81)}
+}
+@keyframes tip {50%{transform:translate(1px,-1px)}}
+@keyframes last-in {
+  0%,5% {transform:translateX(9px) rotate(23deg) scale(1,.97)}
+  6% {transform:translateX(7px) rotate(19deg)}
+  7.5% {transform:rotate(-8deg) scale(.86,1.07)}
+  8.75% {transform:rotate(-22deg) scale(.72,.77)}
+  9.5% {transform:rotate(4deg) scale(.50,.45)}
+  10.25%,100% {transform:scale(0)}
+}
+@keyframes chest {
+  0%,5%,36%,100% {transform:scale(1)}
+  7.25%,34% {transform:scale(.25,0)}
+}
+@keyframes stream {
+{{.Flow false}}
+}
+@keyframes squeeze {
+  0%,5% {transform:translateY(-25px) scale(2.65,2.6)}
+  6% {transform:translateY(-20px) scale(2.9,1.85)}
+  7% {transform:translateY(-16px) scale(1.05,1.8)}
+  8.5%,30.5% {transform:translateY(0) scale(1)}
+  31.5% {transform:translateY(3px) scale(2,2.1)}
+  32% {transform:translateY(2px) scale(2.35)}
+  33%,34.5% {transform:translateY(-13px) scale(2.5)}
+  35.6%,100% {transform:translateY(-22px) scale(2.8,2.4)}
+}
+@keyframes slot {0%,30.5%{transform:none}31.75%,100%{transform:translateY(-14px)}}
+@keyframes tuck {
+  0%,8%,32%,100%{transform:translateY(-16px)}
+  9%,30.5%{transform:none}
+}
+@keyframes toes {0%,6.5%,33%,100%{opacity:1}7%,32.75%{opacity:0}}
+@keyframes grip {
+  0%,6%,35.5%,100% {transform:scaleX(1)}
+  7% {transform:scaleX(.5)}
+  33%,34.5% {transform:scaleX(1.35)}
+}
+.lean {animation:lean 20s ease-in-out infinite}
+.tip {animation:tip .42s steps(2) infinite}
+.last-in {animation:last-in 20s ease-in-out infinite}
+.chest {animation:chest 20s ease-in-out infinite}
+.slot {animation:slot 20s linear infinite}
+.surface {animation:surface 20s step-end infinite}
+.burrow {animation:burrow 20s step-end infinite}
+.stream {animation:stream 20s linear infinite}
+.squeeze {animation:squeeze 20s ease-in-out infinite}
+.tuck {animation:tuck 20s linear infinite}
+.toes {animation:toes 20s step-end infinite,grip 20s ease-in-out infinite}
+@keyframes glance {
+{{.Flow true}}
+}
+@keyframes shut {0%,7%,19.8%,34.15%,100%{opacity:1}6.25%,19.3%,33.65%{opacity:0}}
+.glance {animation:glance 20s step-end infinite}
+.open-eyes {animation:shut 20s step-end infinite}
+</style>
+<g class="burrow" opacity="0">
+  <clipPath id="rim">
+    <rect x="-50" y="-76" width="100" height="70"/>
+    <rect class="slot" x="-8" y="-6" width="16" height="13"/>
+  </clipPath>
+  {{with index .Dive 0}}
+  <g transform="translate({{.X}} {{.Y}})" clip-path="url(#rim)" shape-rendering="crispEdges">
+    <g transform="translate(0 -6)">
+      <g class="last-in">
+        <path fill="#0b0a0d" d="M-4 0v-12h2v-6h3v-5h4v-3h10v3h3v6h-3v3H7v4H4V0Z"/>
+        <path fill="#404042" d="M-1 0v-10h2v-6h3v-4h3v-3h8v6H5v3H3v6H1V0Z"/>
+      </g>
+    </g>
+  </g>
+  {{end}}
+  <clipPath id="cells"><rect x="0" y="90" width="848" height="108"/></clipPath>
+  <g clip-path="url(#cells)">
+  <g class="tuck" shape-rendering="crispEdges">
+    <g fill="#0b0a0d" stroke="#0b0a0d" stroke-width="2">{{template "ribbon"}}</g>
+    <g fill="#404042">{{template "ribbon"}}</g>
+  </g>
+  </g>
+  <g class="stream" shape-rendering="crispEdges">
+    <g transform="translate(0 -6)">
+      <g class="chest">
+        <path fill="#0b0a0d" d="M-13 0v-15h26V0Z"/>
+        <path fill="#404042" d="M-10-3v-12h20v12Z"/>
+      </g>
+    </g>
+    <g clip-path="url(#rim)">
+    <g class="squeeze">
+      <path fill="#0b0a0d" d="M-6-6h4v1h4v-1h4v1h1v8H6v1H4v1H-4V4H-6V3H-7V-5h1Z"/>
+      <path fill="#404042" d="M-6-5h3v1h6v-1h3v7H5v1H3v1h-6V3h-2V2h-1Z"/>
+      <path fill="#ffadbd" d="M-6-5h1v1h1v1h-2ZM6-5H5v1H4v1h2Z"/>
+      <path fill="#0b0a0d" d="M-8 0h3v1h-3ZM5 0h3v1H5ZM-8 2h3v1h-3ZM5 2h3v1H5Z"/>
+      <g class="glance">
+        <path class="open-eyes" fill="#ffb92d" d="M-4-1h2v2h-2ZM2-1h2v2H2Z"/>
+        <path fill="#0b0a0d" d="M-4 1h2v1h-2ZM2 1h2v1H2ZM-1 1h2v1h-2Z"/>
+      </g>
+    </g>
+    </g>
+    <g class="toes" fill="#404042" stroke="#0b0a0d" stroke-width="2">
+      <rect x="-18" y="-13" width="9" height="6" rx="2"/>
+      <rect x="9" y="-13" width="9" height="6" rx="2"/>
+    </g>
+  </g>
+</g>
+{{end}}

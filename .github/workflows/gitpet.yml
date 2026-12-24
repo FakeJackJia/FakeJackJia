@@ -1,0 +1,47 @@
+name: GitPet
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gitpet.yml'
+      - 'gitpet/**'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gitpet
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - name: Test and render the profile owner's pet
+        working-directory: gitpet
+        env:
+          OWNER: ${{ github.repository_owner }}
+          PET_TIMEZONE: Asia/Shanghai
+        run: |
+          go test ./...
+          go run . -theme calendar -user "$OWNER" -mode walk -tz "$PET_TIMEZONE" -out ../pet.svg
+      - name: Commit only when the scene changes
+        run: |
+          git add -- pet.svg
+          if git diff --cached --quiet -- pet.svg; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update GitPet' -- pet.svg
+          git push
